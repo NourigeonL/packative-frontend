@@ -50,7 +50,7 @@ export default function LikeButton({ postId, initialLikes }: LikeButtonProps) {
     <button
       onClick={handleLike}
       disabled={isLiking}
-      className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-600 transition-colors hover:bg-black/4 hover:text-black disabled:opacity-50 disabled:cursor-not-allowed dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-50"
+      className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-600 transition-colors hover:bg-black/4 hover:text-black disabled:opacity-50 disabled:cursor-not-allowed"
     >
       <svg
         className={`h-5 w-5 transition-transform ${isLiking ? "scale-110" : ""}`}

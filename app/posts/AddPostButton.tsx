@@ -15,7 +15,7 @@ export default function AddPostButton() {
 
     setIsSubmitting(true);
     try {
-      const res = await fetch("http://localhost:3001/posts", {
+      const res = await fetch("/api/posts", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -44,7 +44,7 @@ export default function AddPostButton() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="flex h-12 items-center justify-center gap-2 rounded-full bg-foreground px-6 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
+        className="flex h-12 items-center justify-center gap-2 rounded-full bg-foreground px-6 text-background transition-colors hover:bg-[#383838]"
       >
         <svg
           className="h-5 w-5"
@@ -65,9 +65,9 @@ export default function AddPostButton() {
 
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-lg border border-solid border-black/8 bg-white p-6 shadow-lg dark:border-white/[.145] dark:bg-black">
+          <div className="w-full max-w-md rounded-lg border border-solid border-black/8 bg-white p-6 shadow-lg">
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-2xl font-semibold text-black dark:text-zinc-50">
+              <h2 className="text-2xl font-semibold text-black">
                 Create New Post
               </h2>
               <button
@@ -75,7 +75,7 @@ export default function AddPostButton() {
                   setIsOpen(false);
                   setTitle("");
                 }}
-                className="rounded p-1 text-zinc-600 transition-colors hover:bg-black/4 hover:text-black dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-50"
+                className="rounded p-1 text-zinc-600 transition-colors hover:bg-black/4 hover:text-black"
                 aria-label="Close"
               >
                 <svg
@@ -99,7 +99,7 @@ export default function AddPostButton() {
               <div>
                 <label
                   htmlFor="title"
-                  className="mb-2 block text-sm font-medium text-black dark:text-zinc-50"
+                  className="mb-2 block text-sm font-medium text-black"
                 >
                   Title
                 </label>
@@ -109,7 +109,7 @@ export default function AddPostButton() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Enter post title..."
-                  className="w-full rounded-lg border border-solid border-black/8 bg-white px-4 py-2 text-black placeholder-zinc-400 focus:border-black focus:outline-none focus:ring-2 focus:ring-black/20 dark:border-white/[.145] dark:bg-black dark:text-zinc-50 dark:focus:border-white/30 dark:focus:ring-white/20"
+                  className="w-full rounded-lg border border-solid border-black/8 bg-white px-4 py-2 text-black placeholder-zinc-400 focus:border-black focus:outline-none focus:ring-2 focus:ring-black/20"
                   required
                   autoFocus
                 />
@@ -122,7 +122,7 @@ export default function AddPostButton() {
                     setIsOpen(false);
                     setTitle("");
                   }}
-                  className="flex-1 rounded-lg border border-solid border-black/8 bg-white px-4 py-2 text-sm font-medium text-black transition-colors hover:border-transparent hover:bg-black/4 dark:border-white/[.145] dark:bg-black dark:text-zinc-50 dark:hover:bg-[#1a1a1a]"
+                  className="flex-1 rounded-lg border border-solid border-black/8 bg-white px-4 py-2 text-sm font-medium text-black transition-colors hover:border-transparent hover:bg-black/4"
                   disabled={isSubmitting}
                 >
                   Cancel
@@ -130,7 +130,7 @@ export default function AddPostButton() {
                 <button
                   type="submit"
                   disabled={isSubmitting || !title.trim()}
-                  className="flex-1 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-[#383838] disabled:opacity-50 disabled:cursor-not-allowed dark:hover:bg-[#ccc]"
+                  className="flex-1 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-[#383838] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? "Creating..." : "Create Post"}
                 </button>
